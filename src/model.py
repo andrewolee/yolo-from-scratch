@@ -19,3 +19,22 @@ class Net(nn.Module):
         c1 = F.relu(self.conv1(input))
 
         s2 = F.max_pool2d(c1, (2, 2))
+
+        c3 = F.relu(self.conv2(s2))
+
+        s4 = torch.flatten(c3, 1)
+
+        f5 = F.relu(self.fc1(s4))
+
+        f6 = F.relu(self.fc2(f5))
+
+        output = self.fc3(f6)
+        return output
+
+net = Net()
+print(net)
+
+params = list(net.parameters())
+print(len(params))
+print(params[0].size())
+
